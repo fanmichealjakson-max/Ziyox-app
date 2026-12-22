@@ -3,8 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { bookId: string } }
+  { params }: { params: Promise<{ bookId: string }> }
 ) {
+  const { bookId } = await params;
   const supabase = await createClient();
   if (!supabase) {
     return NextResponse.json({ error: "Storage is not configured." }, { status: 503 });
@@ -18,7 +19,7 @@ export async function GET(
   const { data: ownedBook, error: ownershipError } = await supabase
     .from("library")
     .select("id")
-    .eq("book_id", params.bookId)
+    .eq("book_id", bookId)
     .eq("user_id", user.id)
     .maybeSingle();
 
@@ -29,7 +30,7 @@ export async function GET(
   const { data: book, error: bookError } = await supabase
     .from("books")
     .select("file_path,title,file_format")
-    .eq("id", params.bookId)
+    .eq("id", bookId)
     .maybeSingle();
 
   if (bookError || !book?.file_path) {
