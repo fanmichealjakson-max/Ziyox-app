@@ -12,8 +12,13 @@ export type Book = {
   page_count: number | null;
   is_featured: boolean;
   published_at: string | null;
-  categories?: { name_ar: string; slug: string } | null;
+  categories?: { name_ar: string; slug: string }[] | null;
 };
+
 export function formatEGP(minor: number) {
-  return new Intl.NumberFormat("ar-EG", { style: "currency", currency: "EGP", maximumFractionDigits: 2 }).format(minor / 100);
+  return new Intl.NumberFormat("ar-EG", {
+    style: "currency",
+    currency: "EGP",
+    maximumFractionDigits: 2
+  }).format(minor / 100);
 }
