@@ -27,6 +27,12 @@ export async function GET(
     return NextResponse.json({ error: "This book is not in your library." }, { status: 403 });
   }
 
+  await supabase.from("download_logs").insert({
+    book_id: params.bookId,
+    library_id: ownedBook.id,
+    user_id: user.id
+  });
+
   const { data: book, error: bookError } = await supabase
     .from("books")
     .select("file_path,title,file_format")
