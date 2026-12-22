@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BookOpen, ClipboardList, Users, Clock3 } from "lucide-react";
+import { BookOpen, ClipboardList, Users, Clock3, Settings, Smartphone } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function AdminPage() {
@@ -43,19 +43,25 @@ export default async function AdminPage() {
 
   return (
     <div className="container">
-      <div className="page-hero"><h1>لوحة إدارة ZIYOX</h1><p>ملخص سريع لحالة المتجر.</p></div>
-      <div className="category-grid" style={{ paddingBottom: 80 }}>
+      <div className="page-hero"><span className="admin-eyebrow">ZIYOX CONTROL CENTER</span><h1>لوحة إدارة ZIYOX</h1><p>إدارة إعدادات المتجر ومتابعة نشاطه من مكان واحد.</p></div>
+      <div className="admin-stats">
         {stats.map(({ label, value, Icon }) => (
-          <article className="category-tile" key={label}>
-            <span className="category-icon"><Icon size={21} /></span>
+          <article className="admin-stat" key={label}>
+            <span className="admin-icon"><Icon size={21} /></span>
             <span><strong>{value}</strong><small>{label}</small></span>
           </article>
         ))}
       </div>
-      <div className="empty-state" style={{ marginBottom: 80 }}>
-        <h3>إدارة المحتوى والطلبات</h3>
-        <p>هذه نسخة عرض آمنة. أدوات إضافة الكتب وتعديل الطلبات ستُفعّل بعد استكمال اختبارات الصلاحيات وتدفق الدفع.</p>
-      </div>
+
+      <section className="admin-section">
+        <div className="section-head"><div><h2>إعدادات المتجر</h2><p>إعدادات أساسية قبل تفعيل استقبال الطلبات.</p></div></div>
+        <Link href="/admin/settings" className="admin-link-card">
+          <span className="admin-icon"><Smartphone size={22} /></span>
+          <span><strong>الدفع اليدوي — فودافون كاش</strong><small>إضافة رقم المحفظة وتعديل تعليمات الدفع والتحكم في التفعيل.</small></span>
+          <Settings size={19} className="admin-link-arrow" />
+        </Link>
+      </section>
+      <div className="admin-footnote">مراجعة التحويل يدويًا مطلوبة قبل اعتماد أي طلب أو إتاحة تنزيل الكتب.</div>
     </div>
   );
 }
