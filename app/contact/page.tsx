@@ -1,0 +1,1 @@
+export default function Contact(){return <article className="container prose"><h1>تواصل معنا</h1><p>يسعدنا مساعدتك في أي استفسار يتعلق بالكتب أو حسابك أو طلباتك.</p><h2>البريد الإلكتروني</h2><p><a className="text-link" href="mailto:hello@ziyox.com">hello@ziyox.com</a></p><p className="muted">استبدل البريد بعنوان الدعم الرسمي قبل الإطلاق.</p></article>}
