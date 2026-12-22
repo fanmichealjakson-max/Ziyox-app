@@ -10,10 +10,11 @@ export async function updateSession(request: NextRequest) {
   const supabase = createServerClient(url, key, {
     cookies: {
       getAll: () => request.cookies.getAll(),
-      setAll(cookies) {
-        cookies.forEach(({ name, value }) => request.cookies.set(name, value));
+      setAll(cookiesToSet, headers) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
-        cookies.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+        if (headers) Object.entries(headers).forEach(([name, value]) => response.headers.set(name, value));
       }
     }
   });
