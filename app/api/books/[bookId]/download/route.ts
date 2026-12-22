@@ -28,7 +28,7 @@ export async function GET(
   }
 
   await supabase.from("download_logs").insert({
-    book_id: params.bookId,
+    book_id: bookId,
     library_id: ownedBook.id,
     user_id: user.id
   });
