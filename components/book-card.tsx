@@ -12,7 +12,7 @@ export function BookCard({ book }: { book: Book }) {
         {book.is_featured && <span className="cover-tag">اختيارنا</span>}
       </Link>
       <div className="book-info">
-        <span className="book-category">{book.categories?.name_ar ?? book.file_format}</span>
+        <span className="book-category">{book.categories?.[0]?.name_ar ?? book.file_format}</span>
         <Link href={`/books/${book.slug}`}><h3>{book.title}</h3></Link>
         <p className="muted">{book.author || "مؤلف مستقل"}</p>
         <div className="book-bottom">
